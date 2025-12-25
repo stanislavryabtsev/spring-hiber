@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update user</title>
+</head>
+<body>
+<form th:method="PUT" th:action="@{/users/{id}(id=${user.id})}" th:object="${user}">
+    <label for="username">Enter Name</label>
+    <input type="text"  th:field="*{}" id="username"/>
+    <div style="color: #ffc800" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Name Error</div>
+    <label for="age" >Age</label>
+    <input type="number" id="age" th:field="*{age}" required>
+    <div style="color: #ffdd00" th:if="${#fields.hasErrors('age')}" th:errors="*{age}">Age Error</div>
+    <input type="submit" value="Update">
+    <a th:href="@{/users}" >Cancel</a>
+</form>
+</body>
+</html>
