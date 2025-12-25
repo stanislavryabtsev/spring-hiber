@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete User</title>
+</head>
+<body>
+
+<ul>
+    <li><strong>ID:</strong> <span th:text="${user.id}"></span></li>
+    <li><strong>Username:</strong> <span th:text="${user.username}"></span></li>
+    <li><strong>Age:</strong> <span th:text="${user.age}"></span></li>
+</ul>
+
+<form th:action="@{/users/{id}(id=${user.id})}" method="post">
+    <input type="hidden" name="_method" value="DELETE"/>
+    <button type="submit" class="btn-delete">Delete</button>
+    <a th:href="@{/users}" class="btn-cancel">Cancel</a>
+</form>
+
+</body>
+</html>

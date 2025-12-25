@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователь</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body><h1>Данные пользователя</h1>
+<!-- Если атрибут есть, покажем форму -->
+<div th:if="${users != null}">
+    <form th:object="${users}" th:action="@{/users}"
+          method="post">
+        <div><label for="id">ID:</label> <input id="id" th:field="*{id}" type="text" readonly>
+        </div>
+        <div><label for="username">Имя пользователя:</label> <input id="username" th:field="*{username}"
+                                                                    type="text" placeholder="Введите имя">
+        </div>
+        <div><label for="age">Возраст:</label> <input id="age" th:field="*{age}"
+                                                      type="number" min="0">
+        </div>
+        <button type="submit">Сохранить</button>
+    </form>
+</div> <!-- Если атрибут отсутствует, покажем сообщение -->
+<div th:if="${users == null}"><p>Модель 'users' не найдена.</p></div>
+</body>
+</html>
